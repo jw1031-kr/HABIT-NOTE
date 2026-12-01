@@ -1,5 +1,5 @@
 // 습관 노트 오프라인 지원
-const CACHE = 'habit-note-v1';
+const CACHE = 'habit-note-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {

@@ -8,8 +8,8 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="습관 노트">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#f5f1e7" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#1b1d21" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" id="tc" content="#efe7d6">
+<script>try{var m=localStorage.getItem("habit-note-theme")||"light";if(m!=="auto")document.documentElement.dataset.theme=m}catch(e){document.documentElement.dataset.theme="light"}</script>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
@@ -21,7 +21,7 @@
    PICTURE: 하루를 시간 순으로 내려가는 타임라인 자체
    COLOUR and TYPE: 종이 아이보리, 먹색 잉크, 노란 형광펜, 파스텔 테이프 / Gaegu + Gowun Dodum
    LAYOUT: 폰 우선 한 칼럼 560px, 탭으로 오늘·기록·편집 */
-:root{color-scheme:light dark;--bg:light-dark(#f5f1e7,#1b1d21);--paper:light-dark(#fffdf7,#24272c);--ink:light-dark(#2a2926,#ece6d9);--mute:light-dark(#7a7468,#a39d92);--grid:light-dark(#e9e2d1,#262a30);--edge:light-dark(#e0d7c3,#363a41);--hl:light-dark(rgba(255,210,40,.62),rgba(232,192,40,.45));--sky:light-dark(#cfe6f2,#2c4957);--pink:light-dark(#f8d2da,#5a3440);--mint:light-dark(#d5ebd8,#2d4936);--lilac:light-dark(#e2dbf4,#3d3857);--sand:light-dark(#f3e2c0,#52452c);--margin:light-dark(#f0b3bf,#6e3b48)}
+:root{color-scheme:light dark;--bg:light-dark(#efe7d6,#1b1d21);--paper:light-dark(#f9f3e6,#24272c);--ink:light-dark(#2a2926,#ece6d9);--mute:light-dark(#7a7468,#a39d92);--grid:light-dark(#e3d8c1,#262a30);--edge:light-dark(#d8cbae,#363a41);--hl:light-dark(rgba(255,210,40,.62),rgba(232,192,40,.45));--sky:light-dark(#cfe6f2,#2c4957);--pink:light-dark(#f8d2da,#5a3440);--mint:light-dark(#d5ebd8,#2d4936);--lilac:light-dark(#e2dbf4,#3d3857);--sand:light-dark(#f3e2c0,#52452c);--margin:light-dark(#f0b3bf,#6e3b48)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:22px 22px}
@@ -117,6 +117,23 @@ h2{font-size:28px;margin:6px 0 6px;font-weight:700}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:380px){.sheet{padding-left:28px}.sheet::before{left:15px}.slot{grid-template-columns:48px minmax(0,1fr)}.time{font-size:18px}.tab{font-size:18px;padding:6px 10px 4px}}
 /* 앱 전용 */
+:root{--peach:light-dark(#f8d8c3,#5a3b2b);--lemon:light-dark(#f1e9a6,#4e4922);--stone:light-dark(#ddd8cd,#3b3d42)}
+.c-sand{background:var(--sand)}.c-sky{background:var(--sky)}.c-mint{background:var(--mint)}.c-pink{background:var(--pink)}.c-lilac{background:var(--lilac)}.c-peach{background:var(--peach)}.c-lemon{background:var(--lemon)}.c-stone{background:var(--stone)}
+.head h1{font-size:clamp(30px,8.4vw,40px)}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.mode{flex:none;min-height:36px;padding:0 12px;border:1.5px solid var(--edge);border-radius:18px;background:var(--paper);font-size:14px;cursor:pointer;margin-top:4px;white-space:nowrap}
+.eh{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tm{flex:none}
+.tm{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute)}
+.tm input{font:16px "Gowun Dodum",sans-serif;color:var(--ink);min-height:40px;border:1px solid var(--edge);border-radius:6px;padding:0 8px;background:var(--paper)}
+input[type=text].sl{flex:1 1 7em;max-width:11em;border:0;font:700 18px/34px "Gaegu","Gowun Dodum",cursive;padding:0 12px;transform:rotate(-1.5deg)}
+input[type=text].sub-in{font:15px/30px "Gowun Dodum",sans-serif;color:var(--mute);margin-top:4px}
+.sec{font-family:"Gaegu","Gowun Dodum",cursive;font-size:23px;margin:0 0 4px}
+.sw{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.swc{width:30px;height:30px;border-radius:50%;border:1.5px solid var(--edge);cursor:pointer;padding:0}
+.swc.on{outline:2px solid var(--ink);outline-offset:2px}
+.sdel{margin-left:auto;min-height:36px;font-size:14px}
+.addslot{width:100%;margin:6px 0 4px}
 .txt{-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .wrap{padding-top:calc(20px + env(safe-area-inset-top));padding-bottom:calc(56px + env(safe-area-inset-bottom));padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}
 .sticky{padding-bottom:calc(4px + env(safe-area-inset-bottom))}
@@ -125,30 +142,52 @@ h2{font-size:28px;margin:6px 0 6px;font-weight:700}
 .backup textarea{font:13px/1.5 ui-monospace,Menlo,monospace;background-image:none;border:1px solid var(--edge);border-radius:6px;padding:8px;min-height:90px}
 .warn{background:color-mix(in srgb,var(--pink) 70%,var(--paper));border-radius:6px;padding:8px 12px;font-size:14px;margin:0 0 12px}
 .warn .link{min-height:28px}
+.toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:20px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;width:max-content;max-width:88vw;text-align:center;z-index:9}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
 <div id="root"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script>
 {
 const DEFAULT={"v":0,"habits":[{"id":"protein","name":"아침에 단백질 챙기기 (계란·요거트·우유)","slot":"am","days":[0,1,2,3,4,5,6]},{"id":"diary","name":"출근길 일기·기록","slot":"go","days":[1,2,3,4,5]},{"id":"english","name":"퇴근길 영어 (듣기·원서)","slot":"back","days":[1,2,3,4,5]},{"id":"draw","name":"그림·기록 1시간","slot":"eve","days":[1,4]},{"id":"dance","name":"춤 수업","slot":"eve","days":[2]},{"id":"walk","name":"산책·스트레칭 10분","slot":"eve","days":[0,1,3,4,5,6]},{"id":"upload","name":"콘텐츠 정리·업로드","slot":"eve","days":[6]},{"id":"charger","name":"충전기는 침대 밖에","slot":"night","days":[0,1,2,3,4,5,6]},{"id":"book","name":"자기 전 종이책 읽기","slot":"night","days":[0,1,2,3,4,5,6]},{"id":"sleep","name":"12시 30분 전에 눕기","slot":"night","days":[0,1,2,3,4,5,6]}],"log":{}};
 const KEY='habit-note-v1';
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const SLOTS=[{id:'am',label:'아침',time:'07:10'},{id:'go',label:'출근길',time:'08:00'},{id:'back',label:'퇴근길',time:'18:00'},{id:'eve',label:'저녁',time:'19:00'},{id:'night',label:'자기 전',time:'24:00'}];
+const COLORS=[['sand','모래'],['sky','하늘'],['mint','민트'],['pink','분홍'],['lilac','라일락'],['peach','복숭아'],['lemon','레몬'],['stone','회색']];
+const DEF_SLOTS=[{id:'am',label:'아침',time:'07:10',color:'sand'},{id:'go',label:'출근길',time:'08:00',color:'sky'},{id:'back',label:'퇴근길',time:'18:00',color:'mint'},{id:'eve',label:'저녁',time:'19:00',color:'pink'},{id:'night',label:'자기 전',time:'00:00',color:'lilac'}];
+const DEF_TITLE='시즌 1 습관 노트',DEF_SUB='12월 ~ 2월 · 하루는 새벽 4시에 넘어가요';
 const DOW=['일','월','화','수','목','금','토'];
 const ORDER=[1,2,3,4,5,6,0];
 let LS=null;try{LS=window.localStorage;LS.getItem('x')}catch(e){LS=null}
 const valid=o=>o&&Array.isArray(o.habits)&&o.log&&typeof o.log==='object';
+function migrate(o){
+  if(!Array.isArray(o.slots)||!o.slots.length)o.slots=DEF_SLOTS.map(s=>Object.assign({},s,{time:(o.times&&o.times[s.id])||s.time}));
+  delete o.times;
+  if(typeof o.title!=='string')o.title=DEF_TITLE;
+  if(typeof o.subtitle!=='string')o.subtitle=DEF_SUB;
+  const ids=o.slots.map(s=>s.id);o.habits.forEach(h=>{if(!ids.includes(h.slot))h.slot=ids[0]});
+  return o;
+}
 let S=null;
 try{S=JSON.parse((LS&&LS.getItem(KEY))||'null')}catch(e){}
 if(!valid(S))S=JSON.parse(JSON.stringify(DEFAULT));
-let note=LS?'':'이 브라우저에서는 저장이 안 돼요. 홈 화면 아이콘으로 열어주세요.',draft=null,showImport=false,exportText='';
+S=migrate(S);
+const MODES={light:'☀ 라이트',dark:'☾ 다크',auto:'◐ 자동'};
+let mode='light';try{mode=(LS&&LS.getItem('habit-note-theme'))||'light'}catch(e){}if(!MODES[mode])mode='light';
+function applyTheme(){const r=document.documentElement;if(mode==='auto')delete r.dataset.theme;else r.dataset.theme=mode;requestAnimationFrame(()=>{const tc=document.getElementById('tc');if(tc)tc.content=getComputedStyle(document.body).backgroundColor})}
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>{if(mode==='auto')applyTheme()})}catch(e){}
+let note=LS?'':'이 브라우저에서는 저장이 안 돼요. 홈 화면 아이콘으로 열어주세요.',draft=null,showImport=false,exportText='',toastT=null;
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2600)}
 const pad=n=>String(n).padStart(2,'0');
 const key=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const fromKey=k=>{const p=k.split('-').map(Number);return new Date(p[0],p[1]-1,p[2])};
 const addDays=(k,n)=>{const d=fromKey(k);d.setDate(d.getDate()+n);return key(d)};
 const todayKey=()=>{const d=new Date();d.setHours(d.getHours()-4);return key(d)};
+const tkey=t=>{const p=String(t).split(':').map(Number);let v=(p[0]||0)*60+(p[1]||0);if(v<240)v+=1440;return v};
+const fmt=t=>t==='00:00'?'24:00':t;
+const sorted=list=>list.slice().sort((a,b)=>tkey(a.time)-tkey(b.time));
 let lastToday=todayKey();
 let ui={tab:'today',date:lastToday,month:lastToday.slice(0,7),pick:null,weekOf:lastToday};
 const sched=k=>{const w=fromKey(k).getDay();return S.habits.filter(x=>x.days.includes(w))};
@@ -156,14 +195,15 @@ const dayLog=k=>S.log[k]||{done:[],memo:''};
 const stat=k=>{const s=sched(k),d=dayLog(k).done;const n=s.filter(x=>d.includes(x.id)).length;return{n:n,t:s.length,p:s.length?n/s.length:0}};
 const ensure=k=>{if(!S.log[k])S.log[k]={done:[],memo:''};return S.log[k]};
 const md=k=>{const d=fromKey(k);return (d.getMonth()+1)+'월 '+d.getDate()+'일 ('+DOW[d.getDay()]+')'};
-function save(){S.v=Date.now();try{LS&&LS.setItem(KEY,JSON.stringify(S))}catch(e){note='저장 공간이 부족해서 저장하지 못했어요.'}}
+function save(){S.v=Date.now();try{LS&&LS.setItem(KEY,JSON.stringify(S))}catch(e){toast('저장 공간이 부족해서 저장하지 못했어요.')}}
 const daysSince=t=>t?Math.floor((Date.now()-t)/864e5):null;
 
 function render(){
+  document.title=S.title||'습관 노트';
   const tabs=[['today','오늘'],['log','기록'],['edit','항목·백업']];
   const ds=daysSince(S.backupAt),logged=Object.keys(S.log).length;
   const warn=(logged>=7&&(ds===null||ds>=14))?'<p class="warn">'+(ds===null?'아직 백업한 적이 없어요.':'마지막 백업이 '+ds+'일 전이에요.')+' <button class="link" data-gobackup>백업하러 가기</button></p>':'';
-  $('#root').innerHTML='<div class="wrap"><header><h1>시즌 1 습관 노트</h1><p class="sub">12월 ~ 2월 · 하루는 새벽 4시에 넘어가요</p></header>'+warn+
+  $('#root').innerHTML='<div class="wrap"><header class="head"><div><h1>'+esc(S.title)+'</h1>'+(S.subtitle?'<p class="sub">'+esc(S.subtitle)+'</p>':'<p class="sub"></p>')+'</div><button class="mode" data-mode aria-label="화면 모드 바꾸기, 지금은 '+MODES[mode]+'">'+MODES[mode]+'</button></header>'+warn+
   '<nav class="tabs" role="tablist">'+tabs.map(t=>'<button class="tab t-'+t[0]+(ui.tab===t[0]?' on':'')+'" data-tab="'+t[0]+'" role="tab" aria-selected="'+(ui.tab===t[0])+'">'+t[1]+'</button>').join('')+'</nav>'+
   '<section class="sheet">'+(ui.tab==='today'?viewToday():ui.tab==='log'?viewLog():viewEdit())+'</section>'+
   (note?'<p class="note">'+esc(note)+'</p>':'')+'</div>';
@@ -171,8 +211,8 @@ function render(){
 
 function viewToday(){
   const k=ui.date,st=stat(k),isT=k===todayKey(),L=dayLog(k),list=sched(k);
-  const slots=SLOTS.map(s=>{const items=list.filter(x=>x.slot===s.id);if(!items.length)return'';
-    return '<div class="slot"><div class="time">'+s.time+'</div><div><span class="tape tape-'+s.id+'">'+s.label+'</span>'+
+  const slots=sorted(S.slots).map(s=>{const items=list.filter(x=>x.slot===s.id);if(!items.length)return'';
+    return '<div class="slot"><div class="time">'+esc(fmt(s.time))+'</div><div><span class="tape c-'+esc(s.color)+'">'+esc(s.label)+'</span>'+
     items.map(x=>{const on=L.done.includes(x.id);return '<button class="item'+(on?' done':'')+'" data-check="'+esc(x.id)+'" aria-pressed="'+on+'"><span class="box"></span><span class="tw"><span class="txt">'+esc(x.name)+'</span></span></button>'}).join('')+'</div></div>'}).join('');
   return '<div class="daynav"><button class="nav" data-day="-1" aria-label="전날">‹</button><div class="date"><b>'+md(k)+'</b>'+
   (isT?'<span class="chip">오늘</span>':'<button class="link" data-gotoday>오늘로 돌아가기</button>')+
@@ -208,17 +248,23 @@ function viewLog(){
   '<div class="legend">적음 <i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> 많음 · 분홍 점은 메모가 있는 날 · 날짜를 눌러 보기</div>'+det;
 }
 
+function slotOptions(sel){return sorted(draft.slots).map(s=>'<option value="'+esc(s.id)+'"'+(s.id===sel?' selected':'')+'>'+esc(s.label||'이름 없음')+'</option>').join('')}
 function habitRow(x){
   return '<div class="hr" data-hid="'+esc(x.id)+'"><input class="hn" type="text" maxlength="40" value="'+esc(x.name)+'" aria-label="습관 이름">'+
   '<div class="days">'+ORDER.map(w=>'<button class="dw'+(x.days.includes(w)?' on':'')+'" data-dw="'+w+'" aria-pressed="'+x.days.includes(w)+'">'+DOW[w]+'</button>').join('')+'</div>'+
-  '<div class="hrow"><select class="hs" aria-label="시간대">'+SLOTS.map(s=>'<option value="'+s.id+'"'+(s.id===x.slot?' selected':'')+'>'+s.label+'</option>').join('')+'</select><button class="del" data-del>삭제</button></div></div>';
+  '<div class="hrow"><select class="hs" aria-label="시간대">'+slotOptions(x.slot)+'</select><button class="del" data-del>삭제</button></div></div>';
 }
 function viewEdit(){
-  if(!draft)draft=JSON.parse(JSON.stringify(S.habits));
+  if(!draft)draft=JSON.parse(JSON.stringify({title:S.title,subtitle:S.subtitle,slots:S.slots,habits:S.habits}));
   const ds=daysSince(S.backupAt);
-  return '<p class="hint">이름을 고치거나 요일을 눌러 켜고 끈 뒤, <b>저장</b>을 눌러주세요. 지난 기록은 그대로 남아요.</p>'+
-  SLOTS.map(s=>{const list=draft.filter(x=>x.slot===s.id);return '<div class="eg"><span class="tape tape-'+s.id+'">'+s.label+'</span>'+(list.map(habitRow).join('')||'<p class="empty">비어 있어요</p>')+'</div>'}).join('')+
-  '<div class="add"><h3>새 습관 추가</h3><input id="new-name" type="text" maxlength="40" placeholder="예: 물 두 잔 마시기" aria-label="새 습관 이름"><select id="new-slot" aria-label="새 습관 시간대">'+SLOTS.map(s=>'<option value="'+s.id+'">'+s.label+'</option>').join('')+'</select><button class="btn ghost" data-add>목록에 추가</button></div>'+
+  return '<p class="hint">고친 뒤 맨 아래 <b>저장</b>을 눌러야 반영돼요. 지난 기록은 그대로 남아요.</p>'+
+  '<div class="eg"><h3 class="sec">노트 제목</h3><input id="t-title" type="text" maxlength="30" value="'+esc(draft.title)+'" aria-label="노트 제목" placeholder="제목"><input id="t-sub" class="sub-in" type="text" maxlength="60" value="'+esc(draft.subtitle)+'" aria-label="부제목" placeholder="부제목 (비워도 돼요)"></div>'+
+  sorted(draft.slots).map(s=>{const list=draft.habits.filter(x=>x.slot===s.id);
+    return '<div class="eg" data-sid="'+esc(s.id)+'"><div class="eh"><input class="sl" style="background:var(--'+esc(s.color)+')" type="text" maxlength="12" value="'+esc(s.label)+'" aria-label="시간대 이름"><label class="tm">시간 <input type="time" class="ht" value="'+esc(s.time)+'"></label></div>'+
+    '<div class="sw">'+COLORS.map(c=>'<button class="swc c-'+c[0]+(s.color===c[0]?' on':'')+'" data-color="'+c[0]+'" aria-label="'+c[1]+' 테이프" aria-pressed="'+(s.color===c[0])+'"></button>').join('')+'<button class="del sdel" data-sdel>시간대 삭제</button></div>'+
+    (list.map(habitRow).join('')||'<p class="empty">이 시간대에 습관이 없어요</p>')+'</div>'}).join('')+
+  '<button class="btn ghost addslot" data-addslot>+ 새 시간대 추가</button>'+
+  '<div class="add"><h3>새 습관 추가</h3><input id="new-name" type="text" maxlength="40" placeholder="예: 물 두 잔 마시기" aria-label="새 습관 이름"><select id="new-slot" aria-label="새 습관 시간대">'+slotOptions(null)+'</select><button class="btn ghost" data-add>목록에 추가</button></div>'+
   '<div class="row sticky"><button class="btn" data-saveedit>저장</button><button class="btn ghost" data-canceledit>되돌리기</button></div>'+
   '<div class="backup" id="backup"><h3>백업</h3><p class="hint">기록은 이 폰 안에만 저장돼요. 2주에 한 번쯤 백업 코드를 복사해서 메모 앱 등에 붙여 두세요. '+(ds===null?'아직 백업한 적이 없어요.':'마지막 백업: '+ds+'일 전')+'</p>'+
   '<div class="row"><button class="btn" data-export>백업 코드 복사</button><button class="btn ghost" data-showimport>백업 불러오기</button></div>'+
@@ -227,47 +273,70 @@ function viewEdit(){
   '</div>';
 }
 
+const slotOf=el=>{const g=el.closest('.eg[data-sid]');return g&&draft?draft.slots.find(s=>s.id===g.dataset.sid):null};
 const root=$('#root');
 root.addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
-  if(d.tab){ui.tab=d.tab;note='';render();window.scrollTo(0,0);return}
+  if(d.tab){ui.tab=d.tab;render();window.scrollTo(0,0);return}
+  if('mode' in d){mode=mode==='light'?'dark':mode==='dark'?'auto':'light';try{LS&&LS.setItem('habit-note-theme',mode)}catch(err){}applyTheme();render();return}
   if('gobackup' in d){ui.tab='edit';render();const el=$('#backup');el&&el.scrollIntoView();return}
   if(d.check){const L=ensure(ui.date),i=L.done.indexOf(d.check);if(i<0)L.done.push(d.check);else L.done.splice(i,1);save();render();return}
   if(d.day){const n=addDays(ui.date,+d.day);if(n<=todayKey()){ui.date=n;render()}return}
   if('gotoday' in d){ui.date=todayKey();render();return}
-  if(d.memo){const t=document.getElementById(d.src);if(!t)return;ensure(d.memo).memo=t.value.trim();note='메모를 저장했어요.';save();render();return}
+  if(d.memo){const t=document.getElementById(d.src);if(!t)return;ensure(d.memo).memo=t.value.trim();save();render();toast('메모를 저장했어요.');return}
   if(d.week){ui.weekOf=addDays(ui.weekOf,+d.week);render();return}
   if(d.month){const p=ui.month.split('-').map(Number),x=new Date(p[0],p[1]-1+(+d.month),1);ui.month=x.getFullYear()+'-'+pad(x.getMonth()+1);render();return}
   if(d.pick){ui.pick=ui.pick===d.pick?null:d.pick;render();return}
   if(d.open){ui.date=d.open;ui.tab='today';render();window.scrollTo(0,0);return}
-  const row=b.closest('.hr'),h=row&&draft&&draft.find(x=>x.id===row.dataset.hid);
+  const row=b.closest('.hr'),h=row&&draft&&draft.habits.find(x=>x.id===row.dataset.hid);
   if(d.dw&&h){const w=+d.dw,i=h.days.indexOf(w);if(i<0)h.days.push(w);else h.days.splice(i,1);render();return}
-  if('del' in d&&h){draft=draft.filter(x=>x!==h);render();return}
-  if('add' in d){const nm=$('#new-name').value.trim();if(!nm){$('#new-name').focus();return}draft.push({id:'h'+Date.now().toString(36),name:nm,slot:$('#new-slot').value,days:[0,1,2,3,4,5,6]});render();return}
-  if('saveedit' in d){S.habits=draft.filter(x=>x.name.trim()).map(x=>({id:x.id,name:x.name.trim(),slot:x.slot,days:x.days.slice().sort()}));draft=null;note='항목을 저장했어요.';save();render();return}
-  if('canceledit' in d){draft=null;render();return}
+  if('del' in d&&h){draft.habits=draft.habits.filter(x=>x!==h);render();return}
+  if(d.color){const s=slotOf(b);if(s){s.color=d.color;render()}return}
+  if('sdel' in d){const s=slotOf(b);if(!s)return;
+    if(draft.habits.some(x=>x.slot===s.id)){toast('이 시간대에 습관이 있어요. 습관을 다른 시간대로 옮기거나 삭제한 뒤 지워주세요.');return}
+    if(draft.slots.length<=1){toast('시간대는 하나 이상 있어야 해요.');return}
+    draft.slots=draft.slots.filter(x=>x!==s);render();return}
+  if('addslot' in d){const used=draft.slots.map(s=>s.color),c=(COLORS.find(x=>!used.includes(x[0]))||COLORS[0])[0],id='s'+Date.now().toString(36);
+    draft.slots.push({id:id,label:'새 시간대',time:'12:00',color:c});render();
+    const el=document.querySelector('.eg[data-sid="'+id+'"] .sl');if(el){el.scrollIntoView({block:'center'});el.focus();el.select()}return}
+  if('add' in d){const nm=$('#new-name').value.trim();if(!nm){$('#new-name').focus();return}draft.habits.push({id:'h'+Date.now().toString(36),name:nm,slot:$('#new-slot').value,days:[0,1,2,3,4,5,6]});render();toast('목록에 추가했어요. 저장을 눌러 반영하세요.');return}
+  if('saveedit' in d){
+    S.title=draft.title.trim()||DEF_TITLE;S.subtitle=draft.subtitle.trim();
+    S.slots=draft.slots.map(s=>({id:s.id,label:s.label.trim()||'이름 없음',time:/^\d\d:\d\d$/.test(s.time)?s.time:'12:00',color:s.color}));
+    S.habits=draft.habits.filter(x=>x.name.trim()).map(x=>({id:x.id,name:x.name.trim(),slot:x.slot,days:x.days.slice().sort()}));
+    draft=null;save();render();toast('저장했어요.');return}
+  if('canceledit' in d){draft=null;render();toast('저장 전 상태로 되돌렸어요.');return}
   if('export' in d){
     S.backupAt=Date.now();save();
     exportText='HABITNOTE:'+JSON.stringify(S);
-    const done=()=>{note='백업 코드를 복사했어요. 메모 앱에 붙여 두세요.';render()};
-    const fail=()=>{note='자동 복사가 안 돼서 아래에 코드를 띄웠어요.';render();const t=$('#export-box');if(t){t.focus();t.select()}};
+    const done=()=>{render();toast('백업 코드를 복사했어요. 메모 앱에 붙여 두세요.')};
+    const fail=()=>{render();toast('자동 복사가 안 돼서 아래에 코드를 띄웠어요.');const t=$('#export-box');if(t){t.focus();t.select()}};
     try{navigator.clipboard.writeText(exportText).then(done,fail)}catch(err){fail()}
     return}
   if('showimport' in d){showImport=!showImport;render();return}
   if('import' in d){
     const raw=($('#import-box').value||'').trim().replace(/^HABITNOTE:/,'');
     let o=null;try{o=JSON.parse(raw)}catch(err){}
-    if(!valid(o)){note='백업 코드를 읽지 못했어요. 처음부터 끝까지 빠짐없이 붙여넣었는지 확인해 주세요.';render();return}
-    S=o;draft=null;showImport=false;save();note='백업을 불러왔어요.';render();return}
+    if(!valid(o)){toast('백업 코드를 읽지 못했어요. 빠짐없이 붙여넣었는지 확인해 주세요.');return}
+    S=migrate(o);draft=null;showImport=false;save();render();toast('백업을 불러왔어요.');return}
 });
-root.addEventListener('input',e=>{const t=e.target;if(t.classList.contains('hn')&&draft){const h=draft.find(x=>x.id===t.closest('.hr').dataset.hid);if(h)h.name=t.value}});
-root.addEventListener('change',e=>{const t=e.target;if(t.classList.contains('hs')&&draft){const h=draft.find(x=>x.id===t.closest('.hr').dataset.hid);if(h){h.slot=t.value;render()}}});
+root.addEventListener('input',e=>{const t=e.target;if(!draft)return;
+  if(t.id==='t-title'){draft.title=t.value;return}
+  if(t.id==='t-sub'){draft.subtitle=t.value;return}
+  if(t.classList.contains('sl')){const s=slotOf(t);if(s)s.label=t.value;return}
+  if(t.classList.contains('ht')){const s=slotOf(t);if(s&&t.value)s.time=t.value;return}
+  if(t.classList.contains('hn')){const h=draft.habits.find(x=>x.id===t.closest('.hr').dataset.hid);if(h)h.name=t.value}
+});
+root.addEventListener('change',e=>{const t=e.target;if(!draft)return;
+  if(t.classList.contains('ht')){const s=slotOf(t);if(s&&t.value){s.time=t.value;render()}return}
+  if(t.classList.contains('hs')){const h=draft.habits.find(x=>x.id===t.closest('.hr').dataset.hid);if(h){h.slot=t.value;render()}}
+});
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState!=='visible')return;
   const t=todayKey();
   if(t!==lastToday){if(ui.date===lastToday)ui.date=t;ui.weekOf=t;lastToday=t;render()}
 });
-render();
+applyTheme();render();
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
 if('serviceWorker' in navigator)window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
 }
